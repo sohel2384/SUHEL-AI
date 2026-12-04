@@ -1,4 +1,4 @@
-name: Build APK
+name: APK তৈরি করুন
 
 on:
   push:
@@ -10,63 +10,23 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-
-    - name: Set up JDK 17
-      uses: actions/setup-java@v4
-      with:
-        java-version: '17'
-        distribution: 'temurin'
-
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
-
-    - name: Build with Gradle
-      run: ./gradlew assembleDebug
-
-    - name: Upload APK
-      uses: actions/upload-artifact@v4
-      with:
-        name: app-debug
-        path: app/build/outputs/apk/debug/app-debug.apk
-name: Build Suhel AI APK
-
-on:
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
+      - name: চেকআউট কোড
         uses: actions/checkout@v4
 
-      - name: Setup Java
+      - name: JDK 17 সেট আপ করুন
         uses: actions/setup-java@v4
         with:
-          distribution: temurin
           java-version: '17'
+          distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: gradlew-কে এক্সিকিউট করার অনুমতি দিন
+        run: chmod +x gradlew
 
-      - name: Install SDK
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Gradle দিয়ে বিল্ড করুন
+        run: ./gradlew assembleDebug
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-
-      - name: Build APK
-        run: gradle assembleDebug
-
-      - name: Upload APK
+      - name: APK আপলোড করুন
         uses: actions/upload-artifact@v4
         with:
-          name: Suhel-AI-APK
+          name: app-debug
           path: app/build/outputs/apk/debug/app-debug.apk
-          
